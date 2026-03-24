@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Ko Bato | Smart Road Safety Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Floating Elements for Visual Interest -->
+    <div class="floating-elements">
+        <div class="floating-element el1"></div>
+        <div class="floating-element el2"></div>
+        <div class="floating-element el3"></div>
+        <div class="floating-element el4"></div>
+    </div>
+
+    <!-- Header/Navigation -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-mountain"></i>
+                    <i class="fas fa-road"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">Nepal Ko Bato</span>
+                    <span class="logo-sub">Roads of Nepal</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <ul class="nav-menu">
+                    <li><a href="#overview" class="nav-link"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                    <li><a href="#features" class="nav-link"><i class="fas fa-star"></i> <span>Features</span></a></li>
+                    <li><a href="#tech-stack" class="nav-link"><i class="fas fa-code"></i> <span>Tech</span></a></li>
+                    <li><a href="#demo" class="nav-link"><i class="fas fa-play-circle"></i> <span>Demo</span></a></li>
+                    <li><a href="#impact" class="nav-link"><i class="fas fa-chart-line"></i> <span>Impact</span></a>
+                    </li>
+                </ul>
+
+                <div class="nav-buttons">
+                    <button id="install-nav-btn" class="btn-install-nav">
+                        <i class="fas fa-rocket"></i>
+                        <span>Install App</span>
+                    </button>
+                    <div class="theme-toggle">
+                        <input type="checkbox" id="theme-switch" class="theme-checkbox">
+                        <label for="theme-switch" class="theme-label">
+                            <i class="fas fa-sun"></i>
+                            <i class="fas fa-moon"></i>
+                            <div class="theme-ball"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span class="bar bar1"></span>
+                <span class="bar bar2"></span>
+                <span class="bar bar3"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="bg-gradient"></div>
+            <div class="bg-pattern"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content animate__animated animate__fadeInLeft">
+                <div class="hero-badge">
+                    <span><i class="fas fa-shield-alt"></i> Road Safety Platform</span>
+                </div>
+                <h1 class="hero-title">
+                    Transforming Nepal's
+                    <span class="text-gradient">Road Safety</span>
+                    with Technology
+                </h1>
+
+                <p class="hero-description">
+                    A real-time, crowdsourced platform for road hazard reporting, vehicle tracking, and monsoon alerts.
+                    Making travel safer in Nepal's challenging terrain.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#demo" class="btn-hero btn-primary">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Live Demo</span>
+                    </a>
+                    <a href="#features" class="btn-hero btn-secondary">
+                        <i class="fas fa-star"></i>
+                        <span>Explore Features</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Monitoring</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Offline Ready</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">Real-time</div>
+                        <div class="stat-label">Alerts</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual animate__animated animate__fadeInRight">
+                <div class="hero-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Live Map View</span>
+                        </div>
+                        <div class="card-status">
+                            <span class="status-indicator active"></span>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                    <div id="hero-map" class="hero-map"></div>
+                    <div class="card-footer">
+                        <div class="map-stats">
+                            <div class="map-stat">
+                                <i class="fas fa-exclamation-triangle" style="color: #ff6b35;"></i>
+                                <span>12 Hazards</span>
+                            </div>
+                            <div class="map-stat">
+                                <i class="fas fa-bus" style="color: #2a9d8f;"></i>
+                                <span>8 Vehicles</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <div class="arrow-down"></div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="section overview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">About the Project</span>
+                <h2 class="section-title">Project Overview</h2>
+                <p class="section-description">
+                    Nepal Ko Bato is designed to address the unique challenges of road transportation in Nepal's diverse
+                    terrain
+                </p>
+            </div>
+
+            <div class="overview-content">
+                <div class="overview-card">
+                    <div class="card-icon pulse">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Purpose</h3>
+                    <p>A real-time, crowdsourced road safety and transportation tracker designed for Nepal's challenging
+                        terrain.</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-icon pulse">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Core Function</h3>
+                    <p>Users can report road hazards such as landslides, floods, and accidents, and track public
+                        vehicles using check-ins and GPS.</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-icon pulse">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Driven</h3>
+                    <p>Crowdsourced data from local communities ensures accurate and up-to-date information for all
+                        travelers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Key Capabilities</span>
+                <h2 class="section-title">Powerful Features</h2>
+                <p class="section-description">
+                    Designed specifically for Nepal's unique geographical challenges
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card feature-highlight">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-rain"></i>
+                    </div>
+                    <h3>Predictive Monsoon Alerts</h3>
+                    <p>AI-powered alerts for potential landslides and floods with intelligent alternate route
+                        suggestions.</p>
+                    <div class="feature-badge">Most Used</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Interactive Hazard Map</h3>
+                    <p>Real-time visualization of road incidents, traffic conditions, and community-reported hazards.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>Offline Functionality</h3>
+                    <p>Full PWA support with Service Workers and LocalStorage for areas with limited connectivity.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Smart Vehicle Tracking</h3>
+                    <p>Real-time GPS tracking of public vehicles with estimated arrival times and route optimization.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Instant Hazard Reporting</h3>
+                    <p>Quick reporting system for accidents, landslides, floods with photo and location data.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Intelligent Routing</h3>
+                    <p>Dynamic route optimization based on current road conditions and hazard reports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section id="tech-stack" class="section tech-stack">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Built With</span>
+                <h2 class="section-title">Technology Stack</h2>
+                <p class="section-description">
+                    Modern web technologies for optimal performance and accessibility
+                </p>
+            </div>
+
+            <div class="tech-content">
+                <div class="tech-stack-visual">
+                    <div class="tech-layer frontend">
+                        <div class="layer-icon">
+                            <i class="fab fa-html5"></i>
+                            <i class="fab fa-css3-alt"></i>
+                            <i class="fab fa-js"></i>
+                        </div>
+                        <div class="layer-content">
+                            <h4>Frontend Layer</h4>
+                            <p>HTML5, CSS3, JavaScript ES6+</p>
+                            <span class="tech-tag">Responsive Design</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-layer mapping">
+                        <div class="layer-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <div class="layer-content">
+                            <h4>Mapping Engine</h4>
+                            <p>Leaflet.js + OpenStreetMap</p>
+                            <span class="tech-tag">Interactive Maps</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-layer service">
+                        <div class="layer-icon">
+                            <i class="fas fa-wifi-slash"></i>
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <div class="layer-content">
+                            <h4>Service Layer</h4>
+                            <p>Service Workers + Geolocation API</p>
+                            <span class="tech-tag">Offline First</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-layer data">
+                        <div class="layer-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="layer-content">
+                            <h4>Data Layer</h4>
+                            <p>LocalStorage + IndexedDB</p>
+                            <span class="tech-tag">Data Persistence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section id="demo" class="section demo">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Interactive Experience</span>
+                <h2 class="section-title">Live Demo</h2>
+                <p class="section-description">
+                    Experience the platform's core features in action
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <div class="demo-map-container">
+                    <div class="map-header">
+                        <h3><i class="fas fa-map"></i> Interactive Nepal Road Map</h3>
+                        <div class="map-controls">
+                            <button class="control-btn active" id="view-hazards">
+                                <i class="fas fa-exclamation-triangle"></i> Hazards
+                            </button>
+                            <button class="control-btn" id="view-vehicles">
+                                <i class="fas fa-bus"></i> Vehicles
+                            </button>
+                            <button class="control-btn" id="view-routes">
+                                <i class="fas fa-route"></i> Routes
+                            </button>
+                        </div>
+                    </div>
+                    <div id="demo-map" class="demo-map"></div>
+
+                    <div class="map-stats-bar">
+                        <div class="stat">
+                            <span class="stat-label">Active Hazards:</span>
+                            <span class="stat-value" id="hazard-count">5</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Vehicles Online:</span>
+                            <span class="stat-value" id="vehicle-count">12</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Response Time:</span>
+                            <span class="stat-value" id="response-time">15min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-sidebar">
+                    <div class="sidebar-tabs">
+                        <button class="tab-btn active" data-tab="report">Report Hazard</button>
+                        <button class="tab-btn" data-tab="track">Track Vehicle</button>
+                        <button class="tab-btn" data-tab="alerts">View Alerts</button>
+                    </div>
+
+                    <div class="tab-content active" id="report-tab">
+                        <div class="form-header">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h4>Report Road Hazard</h4>
+                        </div>
+                        <div class="hazard-form">
+                            <div class="form-group">
+                                <label for="hazard-type"><i class="fas fa-tag"></i> Hazard Type</label>
+                                <select id="hazard-type" class="form-select">
+                                    <option value="landslide">🚨 Landslide</option>
+                                    <option value="flood">🌊 Flood</option>
+                                    <option value="accident">💥 Accident</option>
+                                    <option value="roadblock">🚧 Road Block</option>
+                                    <option value="pothole">🕳️ Pothole</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="hazard-desc"><i class="fas fa-comment"></i> Description</label>
+                                <textarea id="hazard-desc" class="form-textarea"
+                                    placeholder="Describe the hazard..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                                <div class="location-input">
+                                    <input type="text" id="location-input" placeholder="Click on map or enter location"
+                                        readonly>
+                                    <button class="btn-location" id="get-location">
+                                        <i class="fas fa-crosshairs"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button id="submit-hazard" class="btn-submit">
+                                <i class="fas fa-paper-plane"></i> Submit Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="track-tab">
+                        <div class="vehicle-tracker">
+                            <div class="vehicle-header">
+                                <i class="fas fa-bus"></i>
+                                <h4>Live Vehicle Tracking</h4>
+                            </div>
+
+                            <div class="vehicle-card">
+                                <div class="vehicle-info">
+                                    <div class="vehicle-id">NP-01-KHA 2345</div>
+                                    <div class="vehicle-route">Kathmandu → Pokhara</div>
+                                    <div class="vehicle-status">
+                                        <span class="status-dot moving"></span>
+                                        <span>Moving · 45 km/h</span>
+                                    </div>
+                                </div>
+
+                                <div class="vehicle-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%"></div>
+                                    </div>
+                                    <div class="progress-labels">
+                                        <span>KTM</span>
+                                        <span>65%</span>
+                                        <span>PKR</span>
+                                    </div>
+                                </div>
+
+                                <button id="simulate-vehicle" class="btn-track">
+                                    <i class="fas fa-play"></i> Simulate Journey
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="alerts-tab">
+                        <div class="alerts-container">
+                            <div class="alert-header">
+                                <i class="fas fa-bell"></i>
+                                <h4>Active Alerts</h4>
+                            </div>
+
+                            <div class="alerts-list">
+                                <div class="alert-item critical">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-exclamation"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h5>Landslide Warning</h5>
+                                        <p>Prithvi Highway · 30 min ago</p>
+                                    </div>
+                                    <div class="alert-time">Just Now</div>
+                                </div>
+
+                                <div class="alert-item warning">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-cloud-rain"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h5>Flood Alert</h5>
+                                        <p>Terai Region · 2 hours ago</p>
+                                    </div>
+                                    <div class="alert-time">2h</div>
+                                </div>
+
+                                <div class="alert-item info">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-car"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <h5>Traffic Update</h5>
+                                        <p>Ring Road · Heavy traffic</p>
+                                    </div>
+                                    <div class="alert-time">4h</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="section impact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Making a Difference</span>
+                <h2 class="section-title">Project Impact</h2>
+                <p class="section-description">
+                    Transforming road safety and transportation in Nepal
+                </p>
+            </div>
+
+            <div class="impact-stats">
+                <div class="impact-stat">
+                    <div class="stat-number" data-count="40">0</div>
+                    <div class="stat-label">Accidents Prevented</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-label">Hazards Reported</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="stat-number" data-count="85">0</div>
+                    <div class="stat-label">Response Time Reduced</div>
+                    <div class="stat-unit">%</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="stat-number" data-count="10000">0</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+            </div>
+
+            <div class="impact-cards">
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Enhanced Travel Safety</h3>
+                    <p>Real-time hazard reporting and predictive alerts significantly reduce accident risks in
+                        challenging terrains.</p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Disaster Response Support</h3>
+                    <p>Critical information sharing during natural disasters improves emergency service effectiveness.
+                    </p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <h3>Scalable Solution</h3>
+                    <p>Architecture designed for easy adaptation to other regions with similar geographical challenges.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-mountain"></i>
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <div class="footer-logo-text">
+                            <h3>Nepal Ko Bato</h3>
+                            <p>Roads of Nepal</p>
+                        </div>
+                    </div>
+
+                    <p class="footer-tagline">
+                        Making Nepal's roads safer through technology and community collaboration
+                    </p>
+
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Project</h4>
+                        <a href="#overview">Overview</a>
+                        <a href="#features">Features</a>
+                        <a href="#tech-stack">Technology</a>
+                        <a href="#demo">Demo</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Resources</h4>
+                        <a href="#">Documentation</a>
+                        <a href="#">API Reference</a>
+                        <a href="#">GitHub Repository</a>
+                        <a href="#">Case Studies</a>
+                    </div>
+
+                    <div class="link-group">
+                        <h4>Connect</h4>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Community Forum</a>
+                        <a href="#">Contributors</a>
+                        <a href="#">Partnerships</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-actions">
+                    <button id="offline-toggle" class="footer-action-btn">
+                        <i class="fas fa-wifi"></i> Toggle Offline Mode
+                    </button>
+                    <button id="clear-data" class="footer-action-btn">
+                        <i class="fas fa-trash"></i> Clear Demo Data
+                    </button>
+                </div>
+
+                <div class="system-status">
+                    <div class="status-item">
+                        <span class="status-label">Status:</span>
+                        <span class="status-value online" id="connection-status">
+                            <i class="fas fa-circle"></i> Online
+                        </span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">PWA:</span>
+                        <span class="status-value" id="pwa-status">
+                            <i class="fas fa-mobile-alt"></i> Ready to Install
+                        </span>
+                    </div>
+                </div>
+
+                <p class="copyright">
+                    © 2023 Nepal Ko Bato Project. This is a portfolio demonstration.
+                    <br>All data shown is simulated for demonstration purposes.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    <!-- Service Worker Registration -->
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered successfully');
+                        updatePWAStatus('installed');
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed:', error);
+                        updatePWAStatus('failed');
+                    });
+            });
+        }
+        function updatePWAStatus(status) {
+            const pwaStatus = document.getElementById('pwa-status');
+            if (status === 'installed') {
+                pwaStatus.innerHTML = '<i class="fas fa-check-circle"></i> Installed';
+                pwaStatus.classList.add('installed');
+            }
+        }
+    </script>
+</body>
+</html>
